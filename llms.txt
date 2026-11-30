@@ -1,0 +1,16 @@
+# MEYS
+
+> MEYS rachète le parc informatique et mobile des entreprises (PC, Mac, téléphones, tablettes) : offre indicative sous 48 heures ouvrées, collecte en Île-de-France, effacement des données selon la norme NIST SP 800-88 avec un certificat par appareil.
+
+MEYS est une SAS immatriculée au RCS de Bobigny (SIREN 102 547 197), atelier à Aubervilliers (93).
+Clients : entreprises et revendeurs informatiques (B2B). Contact : contact@meys-tech.fr ou le formulaire « Estimer mon parc ».
+
+## Pages
+
+- [Accueil](https://meys-tech.fr/) : le service, les étapes et les engagements
+- [Estimer mon parc](https://meys-tech.fr/estimer-mon-parc.html) : envoyer l'inventaire, offre indicative sous 48 heures ouvrées
+- [Effacement certifié](https://meys-tech.fr/effacement-certifie.html) : méthode NIST SP 800-88, vérification, certificat par appareil
+- [Revendeurs](https://meys-tech.fr/revendeurs.html) : reprise de parc proposée aux clients des revendeurs informatiques
+- [Questions fréquentes](https://meys-tech.fr/faq.html) : prix, offre, données, verrouillages, collecte, paiement
+- [Conditions de reprise](https://meys-tech.fr/conditions-de-reprise.html) : déroulement, prix, effacement, propriété, RGPD
+- [Mentions légales](https://meys-tech.fr/mentions-legales.html) : éditeur du site
