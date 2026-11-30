@@ -58,7 +58,11 @@ nav.menu a:hover { color: var(--ink); }
 :root[data-theme="dark"] .btn.primary { color: #0A1317; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.primary { color: #0A1317; } }
 .btn.ghost { background: transparent; color: var(--ink); }
-@media (max-width: 860px) { nav.menu { display: none; } }
+@media (max-width: 860px) {
+  header.top .wrap { flex-wrap: wrap; row-gap: 10px; }
+  nav.menu { order: 3; width: 100%; flex-wrap: nowrap; overflow-x: auto; gap: 18px; font-size: .9rem; padding-bottom: 2px; }
+  nav.menu a { white-space: nowrap; padding-block: 6px; }
+}
 
 /* Héros */
 .hero { padding-block: clamp(48px, 7vw, 96px); }
@@ -171,3 +175,80 @@ footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
 .legal ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
 .contact-box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 16px; align-self: start; }
 .contact-box ul { margin: 0; padding-left: 20px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
+
+/* ===== Refonte 2026-11 : accueil ITAD, formulaire, pages ===== */
+
+/* Héros : aperçu d'inventaire */
+.inv { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px -30px rgba(18,35,43,.35); min-width: 0; }
+.inv .bar { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+.inv .bar svg { width: 18px; height: 18px; flex: none; }
+.inv table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+.inv th, .inv td { text-align: left; padding: 8px 14px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.inv th { font-family: var(--mono); font-weight: 500; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.inv td.n { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.inv .foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; flex-wrap: wrap; }
+.inv .foot span { font-size: .82rem; color: var(--muted); }
+.inv .scroll { overflow-x: auto; }
+
+/* Trois avantages */
+.avantages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.avantage { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 24px 22px; display: flex; flex-direction: column; gap: 10px; }
+.avantage svg { width: 34px; height: 34px; color: var(--accent); }
+.avantage p { color: var(--muted); font-size: .95rem; }
+@media (max-width: 860px) { .avantages { grid-template-columns: 1fr; } }
+
+/* Ce que nous rachetons */
+.rachats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.rachat { border: 1px solid var(--line); border-radius: var(--r); padding: 18px 16px; background: var(--surface); display: flex; flex-direction: column; gap: 6px; }
+.rachat b { font-family: var(--display); font-size: 1.05rem; }
+.rachat span { font-size: .85rem; color: var(--muted); }
+@media (max-width: 960px) { .rachats { grid-template-columns: 1fr 1fr; } }
+
+/* Revendeurs */
+.revendeurs { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+.encart { border: 1px dashed var(--accent); border-radius: 14px; padding: 24px; background: var(--accent-soft); display: flex; flex-direction: column; gap: 10px; }
+.encart ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+@media (max-width: 860px) { .revendeurs { grid-template-columns: 1fr; } }
+
+/* FAQ */
+.faq { display: flex; flex-direction: column; border-top: 1px solid var(--line); max-width: 860px; }
+.faq details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+.faq summary { cursor: pointer; font-weight: 600; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::after { content: "+"; font-family: var(--mono); color: var(--accent); }
+.faq details[open] summary::after { content: "–"; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq p { color: var(--muted); margin-top: 10px; max-width: 70ch; }
+
+/* Appel final */
+.final { background: var(--band); color: var(--band-ink); }
+.final .wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+.final .lead { color: color-mix(in srgb, var(--band-ink) 72%, transparent); }
+
+/* Formulaire « Estimer mon parc » */
+.estimer { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+@media (max-width: 960px) { .estimer { grid-template-columns: 1fr; } }
+.hero .wrap.estimer { grid-template-columns: .8fr 1.2fr; align-items: start; }
+@media (max-width: 960px) { .hero .wrap.estimer { grid-template-columns: minmax(0, 1fr); } }
+.estimer > *, form.f > *, form.f fieldset { min-width: 0; }
+.depot input[type="file"] { max-width: 100%; }
+form.f fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+form.f legend { font-size: .86rem; font-weight: 500; margin-bottom: 6px; padding: 0; }
+.choix { display: flex; flex-wrap: wrap; gap: 8px; }
+.choix label { flex-direction: row !important; align-items: center; gap: 8px !important; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); cursor: pointer; font-weight: 400 !important; }
+.choix input { margin: 0; accent-color: var(--accent); padding: 0 !important; }
+.choix label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.besoin { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.besoin label { flex-direction: row !important; gap: 12px !important; align-items: flex-start; padding: 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--bg); cursor: pointer; }
+.besoin label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.besoin input { margin-top: 3px; accent-color: var(--accent); padding: 0 !important; }
+.besoin b { display: block; font-weight: 600; }
+.besoin small { color: var(--muted); font-weight: 400; }
+@media (max-width: 520px) { .besoin { grid-template-columns: 1fr; } }
+.depot { border: 1.5px dashed var(--line); border-radius: 12px; padding: 18px; text-align: center; background: var(--bg); display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.depot small { color: var(--muted); }
+.consent { flex-direction: row !important; gap: 10px !important; align-items: flex-start; font-weight: 400 !important; color: var(--muted); }
+.consent input { margin-top: 4px; padding: 0 !important; accent-color: var(--accent); }
+.engagements { display: flex; flex-direction: column; gap: 14px; }
+.engagements div { display: flex; gap: 12px; align-items: flex-start; }
+.engagements .num { font-family: var(--mono); font-size: .8rem; color: var(--accent); min-width: 22px; padding-top: 2px; }
+.engagements span { color: var(--muted); font-size: .95rem; }
