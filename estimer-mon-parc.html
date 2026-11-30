@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimer mon parc · MEYS</title>
+<meta name="description" content="Envoyez l'inventaire de votre parc informatique et mobile : offre de rachat indicative sous 48 heures ouvrées.">
+<meta property="og:title" content="Estimer mon parc · MEYS">
+<meta property="og:description" content="Envoyez l'inventaire de votre parc informatique et mobile : offre de rachat indicative sous 48 heures ouvrées.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://meys-tech.fr/estimer-mon-parc.html">
+<link rel="canonical" href="https://meys-tech.fr/estimer-mon-parc.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="MEYS, accueil">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="8" fill="var(--ink)"/><path d="M9 24V10l8 8 8-8v14" fill="none" stroke="var(--bg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="24" r="2.6" fill="var(--accent)"/></svg>
+      <span>MEYS</span>
+    </a>
+    <nav class="menu" aria-label="Menu principal">
+      <a href="index.html#etapes">Rachat de parc</a>
+      <a href="effacement-certifie.html">Effacement certifié</a>
+      <a href="revendeurs.html">Revendeurs</a>
+      <a href="faq.html">FAQ</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <a class="btn primary" href="estimer-mon-parc.html">Estimer mon parc</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding-bottom:clamp(56px,8vw,104px)">
+    <div class="wrap estimer">
+      <div class="sec-head" style="margin-bottom:0">
+        <span class="eyebrow">Estimer mon parc</span>
+        <h1 style="font-size:clamp(2rem,4.2vw,3.2rem)">Votre offre indicative sous 48 heures ouvrées</h1>
+        <p class="lead">Quelques informations suffisent. Si vous avez une liste, déposez-la ; sinon, une photo de vos appareils fait l'affaire.</p>
+        <div class="engagements" style="margin-top:12px">
+          <div><span class="num">01</span><span><b>Sans engagement.</b> L'offre indicative est gratuite et valable 30 jours.</span></div>
+          <div><span class="num">02</span><span><b>Prix confirmé après contrôle.</b> Si l'état réel diffère, l'écart est expliqué ligne par ligne.</span></div>
+          <div><span class="num">03</span><span><b>Un certificat par appareil.</b> Effacement selon la norme NIST SP 800-88.</span></div>
+        </div>
+        <p style="font-size:.9rem;color:var(--muted);margin-top:8px">Modèle de liste à remplir : <a href="inventaire-meys.csv" download>inventaire-meys.csv (s'ouvre avec Excel)</a></p>
+      </div>
+
+      <form class="f" id="estimation" action="https://forminit.com/f/ekddjzu4d65" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="fi-text-appareils" id="appareils">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none !important">
+        <fieldset class="full" id="besoin">
+          <legend>Votre besoin</legend>
+          <div class="besoin">
+            <label><input type="radio" name="fi-radio-besoin" value="Revendre" checked><span><b>Revendre mon parc</b><small>Vous avez du matériel à faire racheter.</small></span></label>
+            <label><input type="radio" name="fi-radio-besoin" value="Renouveler avec reprise"><span><b>Renouveler avec reprise</b><small>Nouveau matériel, et reprise de l'ancien.</small></span></label>
+          </div>
+        </fieldset>
+
+        <label>Entreprise<input type="text" name="fi-sender-company" required autocomplete="organization"></label>
+        <label>Nom et prénom<input type="text" name="fi-sender-fullName" required autocomplete="name"></label>
+        <label>E-mail professionnel<input type="email" name="fi-sender-email" required autocomplete="email"></label>
+        <label>Téléphone<input type="tel" name="fi-text-telephone" autocomplete="tel"></label>
+        <label>Fonction<input type="text" name="fi-sender-position" autocomplete="organization-title"></label>
+        <label>Code postal de l'enlèvement<input type="text" name="fi-sender-postcode" inputmode="numeric" maxlength="5" autocomplete="postal-code"></label>
+
+        <fieldset class="full">
+          <legend>Types d'appareils</legend>
+          <div class="choix">
+            <label><input type="checkbox" data-appareil value="PC portables">PC portables</label>
+            <label><input type="checkbox" data-appareil value="PC fixes">PC fixes</label>
+            <label><input type="checkbox" data-appareil value="Mac">Mac</label>
+            <label><input type="checkbox" data-appareil value="Téléphones">Téléphones</label>
+            <label><input type="checkbox" data-appareil value="Tablettes">Tablettes</label>
+            <label><input type="checkbox" data-appareil value="Écrans">Écrans</label>
+            <label><input type="checkbox" data-appareil value="Autre">Autre</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="full">
+          <legend>Nombre d'appareils, environ</legend>
+          <div class="choix">
+            <label><input type="radio" name="fi-radio-quantite" value="1 à 9">1 à 9</label>
+            <label><input type="radio" name="fi-radio-quantite" value="10 à 49">10 à 49</label>
+            <label><input type="radio" name="fi-radio-quantite" value="50 à 199">50 à 199</label>
+            <label><input type="radio" name="fi-radio-quantite" value="200 et plus">200 et plus</label>
+            <label><input type="radio" name="fi-radio-quantite" value="Je ne sais pas encore">Je ne sais pas encore</label>
+          </div>
+        </fieldset>
+
+        <div class="full">
+          <label for="fichier" style="margin-bottom:6px">Votre liste ou une photo (facultatif)</label>
+          <div class="depot">
+            <input id="fichier" name="fi-file-inventaire[]" type="file" accept=".xlsx,.xls,.csv,.pdf,image/*" multiple>
+            <small>Excel, CSV, PDF ou photo · 25 Mo au total</small>
+          </div>
+        </div>
+
+        <label>Quand ?
+          <select name="fi-select-echeance">
+            <option>Dès que possible</option>
+            <option>Dans le mois</option>
+            <option>Dans les 3 mois</option>
+            <option>Je me renseigne</option>
+          </select>
+        </label>
+        <label>Comment nous avez-vous connus ?
+          <select name="fi-select-origine">
+            <option>—</option>
+            <option>Recherche Google</option>
+            <option>Recommandation</option>
+            <option>Mon revendeur informatique</option>
+            <option>Autre</option>
+          </select>
+        </label>
+
+        <label class="full">Message (facultatif)<textarea name="fi-text-message" placeholder="Marques, état général, chargeurs, accès au site de collecte…"></textarea></label>
+
+        <label class="full consent"><input type="checkbox" name="fi-checkbox-consentement" value="oui" required><span>J'accepte que MEYS utilise ces informations pour me répondre. <a href="confidentialite.html">Politique de confidentialité</a></span></label>
+
+        <div class="full" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+          <button class="btn primary" type="submit">Recevoir mon offre</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>MEYS, SAS à associé unique au capital de 2 000 € · RCS Bobigny 102 547 197 · TVA FR89102547197 · 68 rue André Karman, 93300 Aubervilliers</span>
+    <nav aria-label="Informations légales">
+      <a href="conditions-de-reprise.html">Conditions de reprise</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </nav>
+  </div>
+</footer>
+<script>
+  // Forminit ne garde qu'une case cochée : on regroupe les types d'appareils en une seule réponse.
+  document.getElementById('estimation').addEventListener('submit', function () {
+    var choix = [].map.call(this.querySelectorAll('input[data-appareil]:checked'), function (c) { return c.value; });
+    document.getElementById('appareils').value = choix.join(', ');
+  });
+</script>
+</body>
+</html>
