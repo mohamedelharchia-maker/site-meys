@@ -351,3 +351,11 @@ main { flex: 1 0 auto; width: 100%; }
 main:has(> .hero:only-child) { background: #12232B; }
 footer { color: var(--muted); }
 .estimer h1 { font-size: clamp(2.3rem, 3.7vw, 3.3rem); }
+
+/* Contrastes et zones de toucher (contrôle du 26/12/2026) */
+@media (prefers-color-scheme: light) { :root { --stamp: #9A5114; } .pill.ok { color: #0F6253; } }
+.cert .pill.ok { color: #0F6253; }
+.faq details { padding: 0; }
+.faq summary { padding-block: 16px; }
+.faq details p { margin-top: 0; padding-bottom: 16px; }
+.avantage h2 { font-size: clamp(1.35rem, 2vw, 1.7rem); line-height: 1.08; }
