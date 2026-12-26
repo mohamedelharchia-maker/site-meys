@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="MEYS : rachat de parcs informatiques et mobiles, données effacées avec certificat">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="fonts/fonts.css?v=2">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="accueil.css?v=1">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -29,7 +29,7 @@
   "url": "https://meys-tech.fr/",
   "logo": "https://meys-tech.fr/favicon.svg",
   "email": "contact@meys-tech.fr",
-  "description": "MEYS rachète le parc informatique et mobile des entreprises (PC, Mac, téléphones, tablettes) : offre indicative sous 48 heures ouvrées, collecte en Île-de-France, effacement des données selon la norme NIST SP 800-88 avec un certificat par appareil.",
+  "description": "MEYS rachète le parc informatique et mobile des entreprises (PC, Mac, téléphones, tablettes) : offre indicative sous 48 heures ouvrées, collecte en Île-de-France, effacement des données selon le guide NIST SP 800-88 avec un certificat par appareil.",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "68 rue André Karman",
@@ -64,222 +64,190 @@
 </script>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
+<div class="sombre">
+  <header class="haut"><div class="wrap">
     <a class="logo" href="index.html" aria-label="MEYS, accueil">
-      <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="8" fill="var(--ink)"/><path d="M9 24V10l8 8 8-8v14" fill="none" stroke="var(--bg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="24" r="2.6" fill="var(--accent)"/></svg>
-      <span>MEYS</span>
-    </a>
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="8" fill="#EAF2EF"/><path d="M9 24V10l8 8 8-8v14" fill="none" stroke="#12232B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="24" r="2.6" fill="#157A68"/></svg>
+      <span>MEYS</span></a>
     <nav class="menu" aria-label="Menu principal">
-      <a href="index.html#etapes">Rachat de parc</a>
-      <a href="effacement-certifie.html">Effacement certifié</a>
-      <a href="revendeurs.html">Revendeurs</a>
-      <a href="faq.html">FAQ</a>
-      <a href="index.html#contact">Contact</a>
+      <a href="#etapes">Rachat de parc</a><a href="effacement-certifie.html">Effacement certifié</a><a href="revendeurs.html">Revendeurs</a><a href="faq.html">FAQ</a><a href="#contact">Contact</a>
     </nav>
-    <a class="btn primary" href="estimer-mon-parc.html">Estimer mon parc</a>
-  </div>
-</header>
+    <details class="menu-tel"><summary>Menu</summary><nav aria-label="Menu principal"><a href="#etapes">Rachat de parc</a><a href="effacement-certifie.html">Effacement certifié</a><a href="revendeurs.html">Revendeurs</a><a href="faq.html">FAQ</a><a href="#contact">Contact</a></nav></details>
+    <a class="btn plein" href="estimer-mon-parc.html">Estimer mon parc</a>
+  </div></header>
+
+  <section class="ouverture"><div class="wrap">
+    <h1>Revendez le parc de votre entreprise. <em>Données effacées, preuve à l'appui.</em></h1>
+    <div class="intro">
+      <p class="lead">PC, Mac, téléphones, tablettes, écrans. Envoyez-nous votre liste, ou même une photo de vos appareils : vous recevez une offre indicative sous 48 heures ouvrées, puis un certificat d'effacement pour chaque appareil.</p>
+      <div class="ctas"><a class="btn plein" href="estimer-mon-parc.html">Estimer mon parc</a><a class="btn vide" href="estimer-mon-parc.html#besoin">Renouveler avec reprise</a></div>
+    </div>
+
+    <div class="film" id="film">
+      <div>
+        <h2>Ce qui arrive à votre ordinateur</h2>
+        <ol class="pas">
+          <li><button type="button" aria-current="step"><b>Collecte</b><span>MEYS vient le chercher dans vos locaux, en Île-de-France.</span></button></li>
+          <li><button type="button"><b>Effacement</b><span>Tout le disque est effacé, avec une méthode adaptée au SSD ou au disque dur.</span></button></li>
+          <li><button type="button"><b>Contrôle</b><span>L'effacement est vérifié, les verrouillages sont contrôlés.</span></button></li>
+          <li><button type="button"><b>Certificat</b><span>Vous recevez la preuve, avec le numéro de série.</span></button></li>
+          <li><button type="button"><b>Revente ou recyclage</b><span>Le réemploi d'abord. Le reste part en filière agréée.</span></button></li>
+        </ol>
+        <button class="lecture" type="button">Mettre en pause</button>
+      </div>
+      <figure class="pc">
+        <div class="ecran">
+          <div class="scene vue">
+            <p class="titre">Vos données sont encore là</p>
+            <div class="dossiers" id="dossiers"></div>
+            <p class="etiq"><b>PC portable</b>N° de série EXEMPLE12345</p>
+          </div>
+          <div class="scene">
+            <p class="compte"><span class="titre">Effacement du disque</span><output aria-live="off">0 %</output></p>
+            <div class="secteurs" aria-hidden="true"></div>
+          </div>
+          <div class="scene">
+            <p class="titre">Contrôle après effacement</p>
+            <ul class="controles">
+              <li style="--d:.3s">Effacement vérifié</li><li style="--d:.75s">Verrouillage BIOS retiré</li><li style="--d:1.2s">Gestion d'entreprise (MDM) retirée</li><li style="--d:1.65s">Matériel testé</li>
+            </ul>
+          </div>
+          <div class="scene s-certif">
+            <div class="feuille"><p class="titre">Certificat d'effacement</p>
+              <dl><dt>Appareil</dt><dd>PC portable</dd><dt>N° de série</dt><dd>EXEMPLE12345</dd><dt>Méthode</dt><dd>NIST SP 800-88</dd></dl>
+              <span class="tampon">Effacé, vérifié</span></div>
+          </div>
+          <div class="scene s-suite">
+            <div><svg viewBox="0 0 60 44" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><rect x="9" y="3" width="42" height="29" rx="3"/><path d="M2 39h56M22 18l6 6 11-12" stroke-linecap="round" stroke-linejoin="round"/></svg><p class="titre">Revente</p><p>L'ordinateur repart pour une nouvelle vie.</p></div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg><p class="titre">Recyclage</p><p>Seulement s'il ne peut plus servir.</p></div>
+          </div>
+        </div>
+        <div class="socle"></div>
+        <figcaption>Schéma animé, valeurs fictives</figcaption>
+      </figure>
+    </div>
+  </div></section>
+</div>
 
 <main>
-  <section class="hero">
-    <div class="wrap">
-      <div class="text">
-        <span class="eyebrow">Rachat de parcs · Entreprises</span>
-        <h1>Revendez le parc de votre entreprise. <em>Données effacées, preuve à l'appui.</em></h1>
-        <p class="lead">PC, Mac, téléphones, tablettes, écrans. Envoyez-nous votre liste, ou même une photo de vos appareils : vous recevez une offre indicative sous 48 heures ouvrées, puis un certificat d'effacement pour chaque appareil.</p>
-        <div class="ctas">
-          <a class="btn primary" href="estimer-mon-parc.html">Estimer mon parc</a>
-          <a class="btn ghost" href="estimer-mon-parc.html#besoin">Renouveler avec reprise</a>
-        </div>
-        <div class="facts">
-          <span class="fact">Offre sous 48 h ouvrées</span>
-          <span class="fact">Collecte en Île-de-France</span>
-          <span class="fact">Un certificat par appareil</span>
-          <span class="fact">Méthode NIST SP 800-88</span>
-        </div>
-      </div>
+  <section class="bloc"><div class="wrap trois">
+    <div><h3>Vous êtes payé</h3><p>Nous rachetons vos appareils. Le montant de la reprise finance une partie de votre nouveau parc.</p></div>
+    <div><h3>Vos données sont détruites</h3><p>Chaque appareil est effacé, puis vérifié. Vous recevez un certificat par numéro de série ou IMEI.</p></div>
+    <div><h3>Rien n'est jeté</h3><p>Le réemploi d'abord. Ce qui ne peut pas resservir part dans une filière de recyclage agréée.</p></div>
+  </div></section>
 
-      <div class="inv" aria-label="Exemple d'inventaire envoyé par une entreprise (valeurs fictives)">
-        <div class="bar">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
-          inventaire-parc.xlsx
-        </div>
-        <div class="scroll">
-          <table>
-            <thead><tr><th>Appareil</th><th>Modèle</th><th>Qté</th><th>État</th></tr></thead>
-            <tbody>
-              <tr><td>PC portable</td><td>Latitude 5420</td><td class="n">24</td><td>Bon</td></tr>
-              <tr><td>PC portable</td><td>MacBook Air M1</td><td class="n">6</td><td>Très bon</td></tr>
-              <tr><td>Téléphone</td><td>iPhone 12 · 64 Go</td><td class="n">18</td><td>Bon</td></tr>
-              <tr><td>Tablette</td><td>Galaxy Tab A8</td><td class="n">10</td><td>Moyen</td></tr>
-              <tr><td>Écran</td><td>P2422H 24"</td><td class="n">30</td><td>Bon</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="foot">
-          <span>88 appareils · exemple, valeurs fictives</span>
-          <span class="pill ok">OFFRE SOUS 48 H</span>
-        </div>
-      </div>
-    </div>
-  </section>
+  <section class="bloc etagere-bloc"><div class="wrap">
+    <h2>Tout le parc, en une seule reprise</h2>
+    <ul class="etagere">
+      <li><div class="objet"><svg width="180" height="118" viewBox="0 0 180 118" aria-hidden="true"><rect x="22" y="0" width="136" height="98" rx="7" fill="#12232B"/><rect x="30" y="8" width="120" height="80" rx="2" fill="#5FD6B8"/><path d="M4 104h172l-7 14H11z" fill="#93A6A4"/></svg></div><div><h3>PC portables</h3><p>Toutes marques, Windows ou Linux</p></div></li>
+      <li><div class="objet"><svg width="76" height="150" viewBox="0 0 76 150" aria-hidden="true"><rect width="76" height="150" rx="6" fill="#12232B"/><path d="M14 20h48M14 32h48" stroke="#93A6A4" stroke-width="4"/><circle cx="38" cy="62" r="6" fill="#5FD6B8"/><path d="M16 92h44M16 104h44M16 116h44M16 128h44" stroke="#34505A" stroke-width="4"/></svg></div><div><h3>PC fixes</h3><p>Unités centrales, mini-PC</p></div></li>
+      <li><div class="objet"><svg width="160" height="146" viewBox="0 0 160 146" aria-hidden="true"><rect width="160" height="112" rx="8" fill="#C9D6D3"/><rect x="7" y="7" width="146" height="82" rx="3" fill="#157A68"/><path d="M62 112h36l5 28H57z" fill="#93A6A4"/><rect x="46" y="139" width="68" height="7" rx="3" fill="#C9D6D3"/></svg></div><div><h3>Mac</h3><p>MacBook, iMac, Mac mini</p></div></li>
+      <li><div class="objet"><svg width="48" height="96" viewBox="0 0 48 96" aria-hidden="true"><rect width="48" height="96" rx="9" fill="#12232B"/><rect x="4" y="5" width="40" height="86" rx="6" fill="#5FD6B8"/><rect x="16" y="9" width="16" height="5" rx="2.5" fill="#12232B"/></svg></div><div><h3>Téléphones</h3><p>iPhone, Android, flottes entières</p></div></li>
+      <li><div class="objet"><svg width="204" height="140" viewBox="0 0 204 140" aria-hidden="true"><rect width="150" height="100" rx="6" fill="#12232B"/><rect x="6" y="6" width="138" height="84" rx="2" fill="#157A68"/><path d="M66 100h18v32H66z" fill="#93A6A4"/><rect x="42" y="132" width="66" height="8" rx="3" fill="#12232B"/><rect x="128" y="42" width="72" height="98" rx="8" fill="#12232B" stroke="#F6F8F7" stroke-width="4"/><rect x="137" y="52" width="54" height="78" rx="2" fill="#5FD6B8"/></svg></div><div><h3>Tablettes et écrans</h3><p>iPad, Android, moniteurs</p></div></li>
+    </ul>
+  </div></section>
 
-  <section style="padding-top:0">
-    <div class="wrap">
-      <div class="avantages">
-        <div class="avantage">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg>
-          <h3>Vous êtes payé</h3>
-          <p>Nous rachetons vos appareils. Le montant de la reprise finance une partie de votre nouveau parc.</p>
-        </div>
-        <div class="avantage">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
-          <h3>Vos données sont détruites</h3>
-          <p>Chaque appareil est effacé, puis vérifié. Vous recevez un certificat par numéro de série ou IMEI.</p>
-        </div>
-        <div class="avantage">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>
-          <h3>Rien n'est jeté</h3>
-          <p>Le réemploi d'abord. Ce qui ne peut pas resservir part dans une filière de recyclage agréée.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <section class="sombre bloc" id="etapes"><div class="wrap">
+    <div class="tete"><h2>Cinq étapes, du listing au virement</h2><p class="lead">Vous avez un seul interlocuteur du début à la fin.</p></div>
+    <ol class="etapes">
+      <li><h3>Votre liste</h3><p>Fichier Excel, export de votre outil de gestion ou simple photo : modèles et quantités.</p></li>
+      <li><h3>Offre indicative</h3><p>Sous 48 heures ouvrées, appareil par appareil, valable 30 jours.</p></li>
+      <li><h3>Collecte</h3><p>MEYS vient chercher le matériel dans vos locaux, en Île-de-France. Ailleurs en France, sur devis.</p></li>
+      <li><h3>Effacement et contrôle</h3><p>Chaque appareil est effacé, vérifié et contrôlé. L'offre définitive vous est envoyée.</p></li>
+      <li><h3>Certificats et paiement</h3><p>Rapport de lot, certificat par appareil, puis règlement par virement.</p></li>
+    </ol>
+    <a class="btn plein" href="estimer-mon-parc.html">Estimer mon parc</a>
+  </div></section>
 
-  <section style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Ce que nous rachetons</span>
-        <h2>Tout le parc, en une seule reprise</h2>
-      </div>
-      <div class="rachats">
-        <div class="rachat"><b>PC portables</b><span>Toutes marques, Windows ou Linux</span></div>
-        <div class="rachat"><b>PC fixes</b><span>Unités centrales, mini-PC</span></div>
-        <div class="rachat"><b>Mac</b><span>MacBook, iMac, Mac mini</span></div>
-        <div class="rachat"><b>Téléphones</b><span>iPhone, Android, flottes entières</span></div>
-        <div class="rachat"><b>Tablettes et écrans</b><span>iPad, Android, moniteurs</span></div>
-      </div>
-    </div>
-  </section>
+  <section class="bloc"><div class="wrap">
+    <div class="tete"><h2>Un poste de test conçu chez nous</h2><p class="lead">MEYS rachète, teste, efface et revend. Notre logiciel suit chaque téléphone branché : tests, batterie, verrouillages, effacement.</p></div>
+    <figure class="outil-photo"><div class="cadre" tabindex="0" role="region" aria-label="Capture du poste de test"><img src="images/poste-de-test.webp" loading="lazy" width="2160" height="990" alt="Écran du poste de test MEYS : huit téléphones branchés, cinq prêts, un en test, un en cours d'effacement et un bloqué par une gestion d'entreprise."></div>
+    <figcaption class="note">Capture de notre logiciel, avec des téléphones et des numéros fictifs.</figcaption></figure>
+  </div></section>
 
-  <section class="parc" id="etapes">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Comment ça marche</span>
-        <h2>Cinq étapes, du listing au virement</h2>
-        <p class="lead">Vous avez un seul interlocuteur du début à la fin.</p>
-      </div>
-      <ol class="etapes">
-        <li><h3>Votre liste</h3><p>Fichier Excel, export de votre outil de gestion ou simple photo : modèles et quantités.</p></li>
-        <li><h3>Offre indicative</h3><p>Sous 48 heures ouvrées, appareil par appareil, valable 30 jours.</p></li>
-        <li><h3>Collecte</h3><p>MEYS vient chercher le matériel dans vos locaux, en Île-de-France. Ailleurs en France, sur devis.</p></li>
-        <li><h3>Effacement et contrôle</h3><p>Chaque appareil est effacé, vérifié et contrôlé. L'offre définitive vous est envoyée.</p></li>
-        <li><h3>Certificats et paiement</h3><p>Rapport de lot, certificat par appareil, puis règlement par virement.</p></li>
-      </ol>
-      <div class="ctas">
-        <a class="btn primary" href="estimer-mon-parc.html">Estimer mon parc</a>
-      </div>
+  <section class="bloc" id="certificat" style="padding-top:0"><div class="wrap preuve">
+    <div>
+      <div class="tete"><h2>La preuve, appareil par appareil</h2><p class="lead">Nos effacements suivent le guide NIST SP 800-88, une référence internationale. Le certificat indique ce qui a été fait, comment, par qui, et ce que la vérification a constaté.</p></div>
+      <dl class="garanties">
+        <div><dt>Ordinateurs</dt><dd>Logiciel d'effacement conforme NIST SP 800-88, méthode adaptée au disque (SSD ou disque dur), rapport par disque. Un disque qui ne s'efface pas est détruit.</dd></div>
+        <div><dt>Téléphones, tablettes</dt><dd>Effacement par le moteur du fabricant (clés de chiffrement détruites), vérifié par notre poste de test.</dd></div>
+        <div><dt>Verrouillages</dt><dd>iCloud, Google, gestion d'entreprise (MDM), BIOS : contrôlés avant toute revente.</dd></div>
+        <div><dt>RGPD</dt><dd>MEYS agit comme votre sous-traitant (article 28) et vous remet les preuves.</dd></div>
+      </dl>
+      <a class="btn vide" href="effacement-certifie.html">En savoir plus sur l'effacement</a>
     </div>
-  </section>
+    <div>
+      <figure><div class="cert"><h3>Certificat d'effacement</h3><dl><dt>Appareil</dt><dd>iPhone 13, 128 Go</dd><dt>N° de série</dt><dd>EXEMPLE12345</dd><dt>IMEI</dt><dd>350000000000006</dd><dt>Méthode</dt><dd>NIST SP 800-88, Purge</dd><dt>Technique</dt><dd>Effacement cryptographique (clés détruites)</dd><dt>Vérification</dt><dd>Relecture : écran de configuration</dd><dt>Date</dt><dd>25/11/2026 10:15</dd></dl><span class="tampon">Effacé, vérifié</span></div>
+      <figcaption class="note">Exemple, valeurs fictives</figcaption></figure>
+    </div>
+  </div></section>
 
-  <section id="certificat">
-    <div class="wrap eff">
-      <div class="sec-head" style="margin-bottom:0">
-        <span class="eyebrow">Effacement certifié</span>
-        <h2>La preuve, appareil par appareil</h2>
-        <p class="lead">Nos effacements suivent la norme NIST SP 800-88, la référence internationale. Le certificat indique ce qui a été fait, comment, par qui, et ce que la vérification a constaté.</p>
-        <div class="garanties" style="margin-top:22px">
-          <div class="garantie"><b>Ordinateurs</b><span>Logiciel d'effacement conforme NIST SP 800-88, méthode adaptée au disque (SSD ou disque dur), rapport par disque. Un disque qui ne s'efface pas est détruit.</span></div>
-          <div class="garantie"><b>Téléphones, tablettes</b><span>Effacement par le moteur du fabricant (clés de chiffrement détruites), vérifié par notre poste de test.</span></div>
-          <div class="garantie"><b>Verrouillages</b><span>iCloud, Google, gestion d'entreprise (MDM), BIOS : contrôlés avant toute revente.</span></div>
-          <div class="garantie"><b>RGPD</b><span>MEYS agit comme votre sous-traitant (article 28) et vous remet les preuves.</span></div>
-        </div>
-        <div class="ctas" style="margin-top:24px"><a class="btn ghost" href="effacement-certifie.html">En savoir plus sur l'effacement</a></div>
-      </div>
-      <div>
-        <article class="cert" aria-label="Exemple de certificat d'effacement (valeurs fictives)">
-          <div class="scan" aria-hidden="true"></div>
-          <header>
-            <div>
-              <div class="t">Certificat d'effacement</div>
-              <div class="n">N° POSTE-01-20261125-101500-345678</div>
-            </div>
-            <span class="pill ok">VÉRIFIÉ</span>
-          </header>
-          <dl>
-            <dt>Appareil</dt><dd>iPhone 13 · 128 Go</dd>
-            <dt>N° de série</dt><dd>EXEMPLE12345</dd>
-            <dt>IMEI</dt><dd>350000000000006</dd>
-            <dt>Méthode</dt><dd>NIST SP 800-88 · Purge</dd>
-            <dt>Technique</dt><dd>Effacement cryptographique (clés détruites)</dd>
-            <dt>Vérification</dt><dd>Relecture : écran de configuration</dd>
-            <dt>Date</dt><dd>25/11/2026 10:15</dd>
-          </dl>
-          <div class="hash">Empreinte SHA-256 · 9f2c…e41a · toute modification se voit</div>
-          <div class="stamp">EFFACÉ · VÉRIFIÉ</div>
-        </article>
-        <p class="cert-note">Exemple, valeurs fictives</p>
-      </div>
+  <section class="bloc pourqui"><div class="wrap">
+    <h2>Pour les entreprises, et pour ceux qui les équipent</h2>
+    <div class="publics">
+      <div><h3>Vous renouvelez votre parc</h3><p>Nous rachetons vos appareils. Le montant de la reprise finance une partie de votre nouveau parc.</p><a class="btn plein" href="estimer-mon-parc.html#besoin">Renouveler avec reprise</a></div>
+      <div id="revendeurs"><h3>Vous vendez le neuf, nous reprenons l'ancien</h3><p>Proposez la reprise de l'ancien parc à vos clients, sous votre nom ou le nôtre. Nous nous occupons de l'estimation, de la collecte, de l'effacement et des certificats, dans le respect de votre clientèle.</p><a class="btn vide" href="revendeurs.html">Devenir partenaire</a></div>
     </div>
-  </section>
+  </div></section>
 
-  <section id="revendeurs" style="background:var(--surface);border-block:1px solid var(--line)">
-    <div class="wrap revendeurs">
-      <div class="sec-head" style="margin-bottom:0">
-        <span class="eyebrow">Revendeurs et intégrateurs</span>
-        <h2>Vous vendez le neuf, nous reprenons l'ancien</h2>
-        <p class="lead">Proposez la reprise de l'ancien parc à vos clients, sous votre nom ou le nôtre. Nous nous occupons de l'estimation, de la collecte, de l'effacement et des certificats, dans le respect de votre clientèle.</p>
-        <div class="ctas"><a class="btn ghost" href="revendeurs.html">Devenir partenaire</a></div>
-      </div>
-      <div class="encart">
-        <b>Ce que vous y gagnez</b>
-        <ul>
-          <li>Un argument de plus pour vendre le nouveau parc</li>
-          <li>Aucune logistique à gérer</li>
-          <li>Les certificats remis à votre client</li>
-          <li>Une rémunération sur chaque reprise apportée</li>
-        </ul>
-      </div>
+  <section class="bloc" id="faq"><div class="wrap questions">
+    <div><h2>Ce que les entreprises nous demandent</h2><a class="btn vide" href="faq.html">Toutes les questions</a></div>
+    <div>
+      <details><summary>Combien vaut mon parc ?</summary><p>Cela dépend du modèle, de l'âge, de l'état et de la quantité. Envoyez-nous votre liste : l'offre indicative arrive sous 48 heures ouvrées. Elle est confirmée après contrôle des appareils, avec l'écart expliqué ligne par ligne.</p></details>
+      <details><summary>Qu'arrive-t-il à nos données ?</summary><p>Chaque appareil est effacé selon le guide NIST SP 800-88, puis vérifié. Vous recevez un certificat par appareil. Un disque qui ne peut pas être effacé est détruit, et c'est indiqué sur le certificat.</p></details>
+      <details><summary>Faut-il retirer les comptes et les verrouillages ?</summary><p>Oui. Avant la collecte, les appareils doivent être retirés d'Apple Business Manager, de votre outil de gestion (MDM), des comptes iCloud, Google ou Microsoft, et sans mot de passe BIOS. Nous vous envoyons une liste de contrôle.</p></details>
+      <details><summary>À partir de combien d'appareils ?</summary><p>Nous reprenons dès quelques appareils. Pour un très petit lot hors d'Île-de-France, la collecte peut être facturée.</p></details>
     </div>
-  </section>
-
-  <section id="faq">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Questions fréquentes</span>
-        <h2>Ce que les entreprises nous demandent</h2>
-      </div>
-      <div class="faq">
-        <details><summary>Combien vaut mon parc ?</summary><p>Cela dépend du modèle, de l'âge, de l'état et de la quantité. Envoyez-nous votre liste : l'offre indicative arrive sous 48 heures ouvrées. Elle est confirmée après contrôle des appareils, avec l'écart expliqué ligne par ligne.</p></details>
-        <details><summary>Qu'arrive-t-il à nos données ?</summary><p>Chaque appareil est effacé selon la norme NIST SP 800-88, puis vérifié. Vous recevez un certificat par appareil. Un disque qui ne peut pas être effacé est détruit, et c'est indiqué sur le certificat.</p></details>
-        <details><summary>Faut-il retirer les comptes et les verrouillages ?</summary><p>Oui. Avant la collecte, les appareils doivent être retirés d'Apple Business Manager, de votre outil de gestion (MDM), des comptes iCloud, Google ou Microsoft, et sans mot de passe BIOS. Nous vous envoyons une liste de contrôle.</p></details>
-        <details><summary>À partir de combien d'appareils ?</summary><p>Nous reprenons dès quelques appareils. Pour un très petit lot hors d'Île-de-France, la collecte peut être facturée.</p></details>
-      </div>
-      <div class="ctas" style="margin-top:24px"><a class="btn ghost" href="faq.html">Toutes les questions</a></div>
-    </div>
-  </section>
-
-  <section class="final" id="contact">
-    <div class="wrap">
-      <div class="sec-head" style="margin-bottom:0">
-        <h2>Envoyez votre inventaire, même partiel</h2>
-        <p class="lead">Offre indicative sous 48 heures ouvrées. Atelier : 68 rue André Karman, 93300 Aubervilliers · contact@meys-tech.fr</p>
-      </div>
-      <a class="btn primary" href="estimer-mon-parc.html">Estimer mon parc</a>
-    </div>
-  </section>
+  </div></section>
 </main>
 
-<footer>
-  <div class="wrap">
+<div class="sombre">
+  <section class="bloc fin" id="contact"><div class="wrap">
+    <h2>Envoyez votre inventaire, même partiel</h2>
+    <p class="lead">Offre indicative sous 48 heures ouvrées. Atelier : 68 rue André Karman, 93300 Aubervilliers · contact@meys-tech.fr</p>
+    <a class="btn plein" href="estimer-mon-parc.html">Estimer mon parc</a>
+  </div></section>
+  <footer><div class="wrap">
     <span>MEYS, SAS à associé unique au capital de 2 000 € · RCS Bobigny 102 547 197 · TVA FR89102547197 · 68 rue André Karman, 93300 Aubervilliers</span>
-    <nav aria-label="Informations légales">
-      <a href="conditions-de-reprise.html">Conditions de reprise</a>
-      <a href="mentions-legales.html">Mentions légales</a>
-      <a href="confidentialite.html">Politique de confidentialité</a>
-    </nav>
-  </div>
-</footer>
+    <nav aria-label="Informations légales"><a href="conditions-de-reprise.html">Conditions de reprise</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Politique de confidentialité</a></nav>
+  </div></footer>
+</div>
+
+<script>
+(() => {
+  const film = document.getElementById('film'), pas = [...film.querySelectorAll('.pas button')], scenes = [...film.querySelectorAll('.scene')];
+  const lecture = film.querySelector('.lecture'), pct = film.querySelector('output'), DUREE = [3200, 4600, 4000, 3800];
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('dossiers').innerHTML = ['Clients', 'Factures', 'Photos', 'Messages'].map(n =>
+    `<div><svg viewBox="0 0 60 46" aria-hidden="true"><path d="M2 6a4 4 0 0 1 4-4h16l6 7h26a4 4 0 0 1 4 4v27a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#B8641C"/><path d="M2 17h56v23a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#E0A05E"/></svg>${n}</div>`).join('');
+  const teintes = ['#B8641C', '#E0A05E', '#12232B', '#4C5E66', '#E0A05E'], N = 24 * 10;
+  film.querySelector('.secteurs').innerHTML = Array.from({length: N}, (_, i) =>
+    `<i style="--c:${teintes[(i * 7 + (i >> 3) * 3) % 5]}"></i>`).join('');
+  film.querySelectorAll('.controles li').forEach(l => l.insertAdjacentHTML('beforeend',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="#157A68" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'));
+
+  const carres = [...film.querySelectorAll('.secteurs i')];
+  const menu = document.querySelector('.menu-tel');
+  menu.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.firstElementChild.focus(); } });
+  let n = 0, suite = 0, compteur = 0, joue = false;
+  const montrer = i => {
+    n = i; clearInterval(compteur);
+    pas.forEach((b, k) => k === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
+    scenes.forEach((s, k) => s.classList.toggle('vue', k === i));
+    if (i === 1) {
+      const t0 = performance.now(), maj = () => { const p = calme ? 100 : Math.max(0, Math.min(100, Math.round((performance.now() - t0 - 400) / 34))); pct.textContent = p + ' %'; carres.forEach((c, k) => c.classList.toggle('net', k < p / 100 * N)); if (p === 100) clearInterval(compteur); };
+      maj(); if (!calme) compteur = setInterval(maj, 60);
+    }
+  };
+  const libelle = () => lecture.textContent = joue ? 'Mettre en pause' : n === 4 ? 'Revoir le parcours' : 'Lire le parcours';
+  const arreter = () => { joue = false; clearTimeout(suite); libelle(); };
+  const jouer = i => { joue = true; montrer(i); clearTimeout(suite); if (i === 4) return arreter(); libelle(); suite = setTimeout(() => jouer(i + 1), DUREE[i]); };
+  pas.forEach((b, i) => b.addEventListener('click', () => { montrer(i); arreter(); }));
+  lecture.addEventListener('click', () => joue ? arreter() : jouer(n === 4 ? 0 : n));
+  libelle();
+  if (!calme) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); if (!joue && n === 0) jouer(0); } }, {threshold: .45}).observe(film.querySelector('.ecran'));
+})();
+</script>
 </body>
 </html>
