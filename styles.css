@@ -253,3 +253,101 @@ form.f legend { font-size: .86rem; font-weight: 500; margin-bottom: 6px; padding
 .engagements div { display: flex; gap: 12px; align-items: flex-start; }
 .engagements .num { font-family: var(--mono); font-size: .8rem; color: var(--accent); min-width: 22px; padding-top: 2px; }
 .engagements span { color: var(--muted); font-size: .95rem; }
+
+/* ===== Style sombre 2026-12 : mêmes codes que l'accueil (accueil.css) ===== */
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-size: 17px; }
+body::before { background: #12232B; }
+.wrap { max-width: 1280px; padding-inline: clamp(20px, 5vw, 64px); }
+
+/* Zones sombres : on change les couleurs de base, le reste suit */
+header.top, .hero, .parc, .final, footer {
+  --bg: #12232B; --surface: #1B323B; --ink: #EAF2EF; --muted: #A9BDBB; --line: #34505A;
+  --accent: #5FD6B8; --accent-soft: #1E4A44; --band: #12232B; --band-ink: #EAF2EF;
+  background: var(--bg); color: var(--ink);
+}
+/* Le certificat imite un papier : clair, même en mode sombre */
+.cert {
+  --surface: #FFFFFF; --ink: #12232B; --muted: #4C5E66; --line: #D7E0DD; --accent: #157A68; --accent-soft: #E2F1EC; --stamp: #9A5114;
+  color: var(--ink); border: 0; border-radius: 0; color-scheme: light;
+}
+.cert::before { background: var(--accent); }
+
+h1, h2 { font-weight: 800; letter-spacing: -.015em; }
+h1 { font-size: clamp(2.3rem, 5vw, 4.4rem); line-height: 1.02; }
+h2 { font-size: clamp(1.9rem, 3.8vw, 3rem); line-height: 1.06; }
+.eyebrow { font: 600 1rem/1.4 var(--body); letter-spacing: 0; text-transform: none; }
+
+.btn { justify-content: center; min-height: 52px; padding: 12px 26px; font-size: 1rem; border-width: 2px; }
+.btn.primary:hover { background: #0F6253; border-color: #0F6253; }
+.btn.ghost:hover { background: var(--ink); color: var(--bg); }
+:is(header.top, .hero, .parc, .final) .btn.primary { color: #12232B; }
+:is(header.top, .hero, .parc, .final) .btn.primary:hover { background: #8BE6CF; border-color: #8BE6CF; }
+
+/* En-tête et menu du téléphone */
+header.top { position: relative; top: auto; border: 0; backdrop-filter: none; margin-bottom: -1px; } /* -1px : pas de trait clair quand la page est zoomée */
+header.top .wrap { position: relative; flex-wrap: nowrap; gap: 24px; padding-block: 20px; }
+header.top .btn { min-height: 46px; padding-block: 8px; }
+header.top .btn, .logo { flex: none; white-space: nowrap; }
+.logo { --accent: #157A68; }
+.logo svg { width: 36px; height: 36px; }
+.logo span { font-size: 1.4rem; line-height: 1; letter-spacing: 0; }
+nav.menu { gap: 28px; font-size: .98rem; }
+nav.menu a { padding-block: 10px; }
+nav.menu a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.menu-tel { display: none; margin-left: auto; }
+.menu-tel summary { cursor: pointer; list-style: none; font-weight: 600; font-size: 1rem; padding: 11px 12px; min-height: 46px; }
+.menu-tel summary::-webkit-details-marker { display: none; }
+.menu-tel nav { position: absolute; right: clamp(20px, 5vw, 64px); top: calc(100% - 8px); z-index: 5; width: 260px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px; }
+.menu-tel nav a { display: block; padding: 12px 14px; text-decoration: none; border-radius: 8px; }
+.menu-tel nav a:hover { background: var(--line); }
+
+/* Blocs */
+.avantages { gap: clamp(28px, 4vw, 64px); }
+.avantage { background: none; border: 0; padding: 0; }
+.avantage h3 { font-size: clamp(1.35rem, 2vw, 1.7rem); font-weight: 800; }
+.avantage p, .garantie span { font-size: 1rem; }
+.encart { border: 0; padding: clamp(24px, 3vw, 36px); }
+.encart b { font: 800 1.35rem/1.2 var(--display); }
+.etapes { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px; }
+.etapes li { border: 0; padding: 0; }
+.etapes li::before { content: counter(e); font: 800 clamp(3rem, 5vw, 4.6rem)/1 var(--display); color: var(--accent); margin-bottom: 6px; }
+.etapes p { font-size: 1rem; }
+.engagements .num { font: 800 1.35rem/1.2 var(--display); min-width: 34px; padding: 0; }
+.final h2 { font-size: clamp(2.1rem, 4.6vw, 3.8rem); }
+
+/* Formulaire : clair sur fond sombre ; 16 px au moins, sinon l'iPhone zoome quand on touche un champ */
+form.f input, form.f select, form.f textarea { font-size: 16px; }
+form.f label, form.f legend { font-size: .95rem; }
+@media (prefers-color-scheme: light) {
+  form.f {
+    --bg: #F6F8F7; --surface: #FFFFFF; --ink: #12232B; --muted: #4C5E66; --line: #D7E0DD; --accent: #157A68; --accent-soft: #E2F1EC;
+    color: var(--ink);
+  }
+  .hero form.f .btn.primary { color: #fff; }
+  .hero form.f .btn.primary:hover { background: #0F6253; border-color: #0F6253; }
+}
+
+@media (max-width: 960px) {
+  nav.menu { display: none; }
+  .menu-tel { display: block; }
+  header.top .wrap { gap: 10px; }
+  .etapes { grid-template-columns: 1fr; gap: 26px; }
+  .etapes li { display: grid; grid-template-columns: 3.4rem 1fr; column-gap: 12px; }
+  .etapes li::before { grid-row: span 2; font-size: 3rem; margin: 0; }
+}
+@media (max-width: 560px) {
+  header.top .btn { padding-inline: 15px; font-size: .92rem; }
+  .menu-tel summary { padding-inline: 6px; }
+  header.top .wrap { gap: 6px; }
+  .logo { gap: 8px; }
+  .logo svg { width: 32px; height: 32px; }
+}
+@media (max-width: 374px) { header.top .wrap > .btn { display: none; } }
+
+/* Pages courtes (merci, 404) : le sombre va jusqu'en bas de l'écran */
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1 0 auto; width: 100%; }
+main:has(> .hero:only-child) { background: #12232B; }
+footer { color: var(--muted); }
+.estimer h1 { font-size: clamp(2.3rem, 3.7vw, 3.3rem); }
