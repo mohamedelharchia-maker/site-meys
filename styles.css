@@ -83,8 +83,9 @@ nav.menu a:hover { color: var(--ink); }
 .cert dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 18px 0 0; font-size: .86rem; }
 .cert dt { color: var(--muted); }
 .cert dd { margin: 0; font-family: var(--mono); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.cert .hash { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--line); font-family: var(--mono); font-size: .68rem; color: var(--muted); overflow-wrap: anywhere; }
+.cert .hash { margin-top: 46px; padding-top: 12px; border-top: 1px dashed var(--line); font-family: var(--mono); font-size: .68rem; color: var(--muted); overflow-wrap: anywhere; }
 .stamp { position: absolute; right: 18px; bottom: 58px; transform: rotate(-9deg); border: 2.5px solid var(--stamp); color: var(--stamp); font-family: var(--mono); font-weight: 500; font-size: .78rem; letter-spacing: .14em; padding: 6px 10px; border-radius: 6px; background: color-mix(in srgb, var(--surface) 80%, transparent); }
+@media (max-width: 480px) { .stamp { bottom: 76px; } }
 .scan { position: absolute; left: 0; right: 0; height: 40px; top: -40px; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--accent) 22%, transparent), transparent); animation: scan 2.6s ease-out .6s 1 both; pointer-events: none; }
 @keyframes scan { from { top: -40px; } to { top: 110%; } }
 @media (prefers-reduced-motion: reduce) { .scan { display: none; } }

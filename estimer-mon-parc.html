@@ -68,8 +68,8 @@
         <label>Entreprise<input type="text" name="fi-sender-company" required autocomplete="organization"></label>
         <label>Nom et prénom<input type="text" name="fi-sender-fullName" required autocomplete="name"></label>
         <label>E-mail professionnel<input type="email" name="fi-sender-email" required autocomplete="email"></label>
-        <label>Téléphone<input type="tel" name="fi-text-telephone" autocomplete="tel"></label>
-        <label>Fonction<input type="text" name="fi-sender-position" autocomplete="organization-title"></label>
+        <label>Téléphone (facultatif)<input type="tel" name="fi-text-telephone" autocomplete="tel"></label>
+        <label>Fonction (facultatif)<input type="text" name="fi-sender-position" autocomplete="organization-title"></label>
         <label>Code postal de l'enlèvement<input type="text" name="fi-sender-postcode" inputmode="numeric" maxlength="5" autocomplete="postal-code"></label>
 
         <fieldset class="full">
@@ -145,6 +145,8 @@
   </div>
 </footer>
 <script>
+  // Les boutons « Renouveler avec reprise » mènent à #besoin : le bon choix est coché à l'arrivée.
+  if (location.hash === '#besoin') document.querySelector('input[value="Renouveler avec reprise"]').checked = true;
   // Forminit ne garde qu'une case cochée : on regroupe les types d'appareils en une seule réponse.
   document.getElementById('estimation').addEventListener('submit', function () {
     var choix = [].map.call(this.querySelectorAll('input[data-appareil]:checked'), function (c) { return c.value; });
