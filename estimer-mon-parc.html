@@ -54,58 +54,57 @@
         <p style="font-size:.9rem;color:var(--muted);margin-top:8px">Pour faire votre liste, vous pouvez remplir notre modèle : <a href="inventaire-meys.csv" download>inventaire-meys.csv (s'ouvre avec Excel)</a></p>
       </div>
 
-      <form class="f" id="estimation" action="https://forminit.com/f/ekddjzu4d65" method="POST" enctype="multipart/form-data">
-        <input type="hidden" name="fi-text-appareils" id="appareils">
-        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none !important">
+      <form class="f" id="estimation" action="https://pro.meys-tech.fr/estimation/" method="POST" enctype="multipart/form-data">
+        <input type="text" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none !important">
         <fieldset class="full" id="besoin">
           <legend>Votre besoin</legend>
           <div class="besoin">
-            <label><input type="radio" name="fi-radio-besoin" value="Revendre" checked><span><b>Revendre mon parc</b><small>Vous avez du matériel à faire racheter.</small></span></label>
-            <label><input type="radio" name="fi-radio-besoin" value="Renouveler avec reprise"><span><b>Renouveler avec reprise</b><small>Nous vous fournissons le nouveau matériel et nous reprenons l'ancien.</small></span></label>
+            <label><input type="radio" name="besoin" value="Revendre" checked><span><b>Revendre mon parc</b><small>Vous avez du matériel à faire racheter.</small></span></label>
+            <label><input type="radio" name="besoin" value="Renouveler avec reprise"><span><b>Renouveler avec reprise</b><small>Nous vous fournissons le nouveau matériel et nous reprenons l'ancien.</small></span></label>
           </div>
         </fieldset>
 
-        <label>Entreprise<input type="text" name="fi-sender-company" required autocomplete="organization"></label>
-        <label>Nom et prénom<input type="text" name="fi-sender-fullName" required autocomplete="name"></label>
-        <label>E-mail professionnel<input type="email" name="fi-sender-email" required autocomplete="email"></label>
-        <label>Téléphone (facultatif)<input type="tel" name="fi-text-telephone" autocomplete="tel"></label>
-        <label>Fonction (facultatif)<input type="text" name="fi-sender-position" autocomplete="organization-title"></label>
-        <label>Code postal de l'enlèvement<input type="text" name="fi-sender-postcode" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" title="Cinq chiffres, par exemple 93300" autocomplete="postal-code"></label>
+        <label>Entreprise<input type="text" name="entreprise" required autocomplete="organization"></label>
+        <label>Nom et prénom<input type="text" name="nom" required autocomplete="name"></label>
+        <label>E-mail professionnel<input type="email" name="email" required autocomplete="email"></label>
+        <label>Téléphone (facultatif)<input type="tel" name="telephone" autocomplete="tel"></label>
+        <label>Fonction (facultatif)<input type="text" name="fonction" autocomplete="organization-title"></label>
+        <label>Code postal de l'enlèvement<input type="text" name="code_postal" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" title="Cinq chiffres, par exemple 93300" autocomplete="postal-code"></label>
 
         <fieldset class="full">
           <legend>Types d'appareils</legend>
           <div class="choix">
-            <label><input type="checkbox" data-appareil value="PC portables">PC portables</label>
-            <label><input type="checkbox" data-appareil value="PC fixes">PC fixes</label>
-            <label><input type="checkbox" data-appareil value="Mac">Mac</label>
-            <label><input type="checkbox" data-appareil value="Téléphones">Téléphones</label>
-            <label><input type="checkbox" data-appareil value="Tablettes">Tablettes</label>
-            <label><input type="checkbox" data-appareil value="Écrans">Écrans</label>
-            <label><input type="checkbox" data-appareil value="Autre">Autre</label>
+            <label><input type="checkbox" name="appareils" value="PC portables">PC portables</label>
+            <label><input type="checkbox" name="appareils" value="PC fixes">PC fixes</label>
+            <label><input type="checkbox" name="appareils" value="Mac">Mac</label>
+            <label><input type="checkbox" name="appareils" value="Téléphones">Téléphones</label>
+            <label><input type="checkbox" name="appareils" value="Tablettes">Tablettes</label>
+            <label><input type="checkbox" name="appareils" value="Écrans">Écrans</label>
+            <label><input type="checkbox" name="appareils" value="Autre">Autre</label>
           </div>
         </fieldset>
 
         <fieldset class="full">
           <legend>Nombre d'appareils, environ</legend>
           <div class="choix">
-            <label><input type="radio" name="fi-radio-quantite" value="1 à 9">1 à 9</label>
-            <label><input type="radio" name="fi-radio-quantite" value="10 à 49">10 à 49</label>
-            <label><input type="radio" name="fi-radio-quantite" value="50 à 199">50 à 199</label>
-            <label><input type="radio" name="fi-radio-quantite" value="200 et plus">200 et plus</label>
-            <label><input type="radio" name="fi-radio-quantite" value="Je ne sais pas encore">Je ne sais pas encore</label>
+            <label><input type="radio" name="quantite" value="1 à 9">1 à 9</label>
+            <label><input type="radio" name="quantite" value="10 à 49">10 à 49</label>
+            <label><input type="radio" name="quantite" value="50 à 199">50 à 199</label>
+            <label><input type="radio" name="quantite" value="200 et plus">200 et plus</label>
+            <label><input type="radio" name="quantite" value="Je ne sais pas encore">Je ne sais pas encore</label>
           </div>
         </fieldset>
 
         <div class="full">
           <label for="fichier" style="margin-bottom:6px">Votre liste ou une photo (facultatif)</label>
           <div class="depot">
-            <input id="fichier" name="fi-file-inventaire[]" type="file" accept=".xlsx,.xls,.csv,.pdf,image/*" multiple>
+            <input id="fichier" name="fichiers" type="file" accept=".xlsx,.xls,.csv,.pdf,image/*" multiple>
             <small>Excel, CSV, PDF ou photo · 25 Mo au total</small>
           </div>
         </div>
 
         <label>Quand ?
-          <select name="fi-select-echeance">
+          <select name="echeance">
             <option>Dès que possible</option>
             <option>Dans le mois</option>
             <option>Dans les 3 mois</option>
@@ -113,7 +112,7 @@
           </select>
         </label>
         <label>Comment nous avez-vous connus ?
-          <select name="fi-select-origine">
+          <select name="origine">
             <option>—</option>
             <option>Recherche Google</option>
             <option>Recommandation</option>
@@ -122,9 +121,9 @@
           </select>
         </label>
 
-        <label class="full">Message (facultatif)<textarea name="fi-text-message" placeholder="Marques, état général, chargeurs, accès au site de collecte…"></textarea></label>
+        <label class="full">Message (facultatif)<textarea name="message" placeholder="Marques, état général, chargeurs, accès au site de collecte…"></textarea></label>
 
-        <label class="full consent"><input type="checkbox" name="fi-checkbox-consentement" value="oui" required><span>J'accepte que MEYS utilise ces informations pour me répondre. <a href="confidentialite.html">Politique de confidentialité</a></span></label>
+        <label class="full consent"><input type="checkbox" name="consentement" value="oui" required><span>J'accepte que MEYS utilise ces informations pour me répondre. <a href="confidentialite.html">Politique de confidentialité</a></span></label>
 
         <div class="full" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
           <button class="btn primary" type="submit">Recevoir mon offre</button>
@@ -148,30 +147,33 @@
 <script>
   // Les boutons « Renouveler avec reprise » mènent à #besoin : le bon choix est coché à l'arrivée.
   if (location.hash === '#besoin') document.querySelector('input[value="Renouveler avec reprise"]').checked = true;
-  // Forminit ne garde qu'une case cochée : on regroupe les types d'appareils en une seule réponse.
+  // La demande part sans quitter la page : en cas d'erreur, rien de ce qui est tapé n'est perdu.
   var formulaire = document.getElementById('estimation'), erreur = document.getElementById('erreur');
   var fichier = document.getElementById('fichier'), bouton = formulaire.querySelector('button[type=submit]');
   function tropLourd() {
     return [].reduce.call(fichier.files, function (total, f) { return total + f.size; }, 0) > 25 * 1024 * 1024;
   }
   var LOURD = 'Vos fichiers dépassent 25 Mo. Retirez-en, ou envoyez-les à contact@meys-tech.fr.';
+  var ECHEC = "L'envoi n'a pas marché. Réessayez, ou écrivez-nous à contact@meys-tech.fr.";
   fichier.addEventListener('change', function () { erreur.textContent = tropLourd() ? LOURD : ''; });
+  function rendre(texte) {
+    bouton.disabled = false; bouton.textContent = 'Recevoir mon offre';
+    erreur.textContent = texte;
+  }
   formulaire.addEventListener('submit', function (evenement) {
-    if (this.dataset.envoi) return evenement.preventDefault(); // un deuxième clic n'envoie pas une deuxième demande
-    var choix = [].map.call(this.querySelectorAll('input[data-appareil]:checked'), function (c) { return c.value; });
-    var vide = !choix.length && !fichier.files.length && !this.elements['fi-text-message'].value.trim();
+    evenement.preventDefault();
+    if (bouton.disabled) return; // un deuxième clic n'envoie pas une deuxième demande
+    var vide = !this.querySelector('input[name=appareils]:checked') && !fichier.files.length && !this.elements.message.value.trim();
     erreur.textContent = tropLourd() ? LOURD : vide ? "Cochez un type d'appareil, joignez votre liste ou écrivez un message." : '';
-    if (erreur.textContent) return evenement.preventDefault();
-    document.getElementById('appareils').value = choix.join(', ');
-    this.dataset.envoi = 'oui';
-    setTimeout(function () { bouton.disabled = true; bouton.textContent = 'Envoi en cours…'; });
+    if (erreur.textContent) return;
+    bouton.disabled = true; bouton.textContent = 'Envoi en cours…';
+    fetch(this.action, { method: 'POST', body: new FormData(this), headers: { Accept: 'application/json' } })
+      .then(function (reponse) { return reponse.json(); })
+      .then(function (reponse) { if (reponse.erreur) rendre(reponse.erreur); else location.href = 'merci.html'; })
+      .catch(function () { rendre(ECHEC); });
   });
   // Retour en arrière : le navigateur rend la page telle quelle, il faut rallumer le bouton.
-  window.addEventListener('pageshow', function (evenement) {
-    if (!evenement.persisted) return;
-    bouton.disabled = false; bouton.textContent = 'Recevoir mon offre';
-    delete formulaire.dataset.envoi;
-  });
+  window.addEventListener('pageshow', function (evenement) { if (evenement.persisted) rendre(''); });
 </script>
 </body>
 </html>
