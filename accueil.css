@@ -57,12 +57,12 @@ a{color:inherit}
 
 /* Ouverture */
 .ouverture{padding:clamp(36px,5vw,72px) 0 clamp(64px,8vw,110px);overflow:hidden}
-h1{font-weight:800;font-size:clamp(2.6rem,6.2vw,5.5rem);line-height:1;letter-spacing:-.02em;max-width:14.5ch}
-h1 em{font-style:normal;color:var(--menthe)}
+h1{font-weight:800;font-size:clamp(2.3rem,4.9vw,4.6rem);line-height:1.02;letter-spacing:-.02em;max-width:21ch}
+h1 em{display:block;font-style:normal;color:var(--menthe)}
 .intro{display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:28px 56px;align-items:end;margin-top:clamp(24px,3vw,40px)}
 
 /* Le film : parcours d'un ordinateur */
-.film{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:clamp(28px,4vw,64px);align-items:start;margin-top:clamp(48px,6vw,88px)}
+.film{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:clamp(28px,4vw,64px);align-items:start;margin-top:clamp(32px,4vw,56px)}
 .film h2{font-size:1.5rem;letter-spacing:-.01em;margin-bottom:14px}
 .pas{min-height:340px}
 @media (max-width:960px){.pas{min-height:288px}}
