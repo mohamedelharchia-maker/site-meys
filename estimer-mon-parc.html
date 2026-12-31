@@ -64,11 +64,11 @@
           </div>
         </fieldset>
 
-        <label>Entreprise<input type="text" name="entreprise" required autocomplete="organization"></label>
-        <label>Nom et prénom<input type="text" name="nom" required autocomplete="name"></label>
+        <label>Entreprise<input type="text" name="entreprise" maxlength="120" required autocomplete="organization"></label>
+        <label>Nom et prénom<input type="text" name="nom" maxlength="100" required autocomplete="name"></label>
         <label>E-mail professionnel<input type="email" name="email" required autocomplete="email"></label>
-        <label>Téléphone (facultatif)<input type="tel" name="telephone" autocomplete="tel"></label>
-        <label>Fonction (facultatif)<input type="text" name="fonction" autocomplete="organization-title"></label>
+        <label>Téléphone (facultatif)<input type="tel" name="telephone" maxlength="30" autocomplete="tel"></label>
+        <label>Fonction (facultatif)<input type="text" name="fonction" maxlength="100" autocomplete="organization-title"></label>
         <label>Code postal de l'enlèvement<input type="text" name="code_postal" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" title="Cinq chiffres, par exemple 93300" autocomplete="postal-code"></label>
 
         <fieldset class="full">
@@ -121,7 +121,7 @@
           </select>
         </label>
 
-        <label class="full">Message (facultatif)<textarea name="message" placeholder="Marques, état général, chargeurs, accès au site de collecte…"></textarea></label>
+        <label class="full">Message (facultatif)<textarea name="message" maxlength="5000" placeholder="Marques, état général, chargeurs, accès au site de collecte…"></textarea></label>
 
         <label class="full consent"><input type="checkbox" name="consentement" value="oui" required><span>J'accepte que MEYS utilise ces informations pour me répondre. <a href="confidentialite.html">Politique de confidentialité</a></span></label>
 
@@ -159,6 +159,7 @@
   function rendre(texte) {
     bouton.disabled = false; bouton.textContent = 'Recevoir mon offre';
     erreur.textContent = texte;
+    if (texte) bouton.focus(); // un bouton éteint perd la place du clavier
   }
   formulaire.addEventListener('submit', function (evenement) {
     evenement.preventDefault();
