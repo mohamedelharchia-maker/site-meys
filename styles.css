@@ -82,7 +82,7 @@ nav.menu a:hover { color: var(--ink); }
 .cert .n { font-family: var(--mono); font-size: .72rem; color: var(--muted); }
 .cert dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 18px 0 0; font-size: .86rem; }
 .cert dt { color: var(--muted); }
-.cert dd { margin: 0; font-family: var(--mono); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.cert dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .cert .hash { margin-top: 46px; padding-top: 12px; border-top: 1px dashed var(--line); font-family: var(--mono); font-size: .68rem; color: var(--muted); overflow-wrap: anywhere; }
 .stamp { position: absolute; right: 18px; bottom: 58px; transform: rotate(-9deg); border: 2.5px solid var(--stamp); color: var(--stamp); font-family: var(--mono); font-weight: 500; font-size: .78rem; letter-spacing: .14em; padding: 6px 10px; border-radius: 6px; background: color-mix(in srgb, var(--surface) 80%, transparent); }
 @media (max-width: 480px) { .stamp { bottom: 76px; } }
@@ -360,3 +360,19 @@ footer { color: var(--muted); }
 .faq summary { padding-block: 16px; }
 .faq details p { margin-top: 0; padding-bottom: 16px; }
 .avantage h2 { font-size: clamp(1.35rem, 2vw, 1.7rem); line-height: 1.08; }
+
+/* Formulaire (contrôle du 31/12/2026) : contours visibles, bouton de fichier lisible, message d'erreur */
+form.f input, form.f select, form.f textarea, .choix label:not(:has(:checked)), .besoin label:not(:has(:checked)), .depot { border-color: #768883; }
+form.f .depot input { border: 0; padding-inline: 0; background: none; }
+.depot input::file-selector-button { font: inherit; font-weight: 600; padding: 10px 18px; margin-right: 12px; border: 0; border-radius: 999px; background: var(--accent); color: var(--surface); cursor: pointer; }
+.erreur { color: #A3280F; font-weight: 600; flex: 1 1 260px; }
+.erreur:empty { display: none; }
+@media (prefers-color-scheme: dark) { .erreur { color: #FFB4A2; } }
+.final .lead a, .hero .lead a { color: inherit; }
+/* Téléphone : le formulaire arrive juste après le titre, les engagements passent dessous */
+@media (max-width: 960px) {
+  .wrap.estimer { gap: 16px; }
+  .estimer .sec-head { display: contents; }
+  .estimer form { order: 1; margin-top: 12px; }
+  .estimer .engagements { order: 2; }
+}

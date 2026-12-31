@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Estimer mon parc · MEYS</title>
+<title>Estimer mon parc informatique : offre de rachat · MEYS</title>
 <meta name="description" content="Envoyez l'inventaire de votre parc informatique et mobile : offre de rachat indicative sous 48 heures ouvrées.">
-<meta property="og:title" content="Estimer mon parc · MEYS">
+<meta property="og:title" content="Estimer mon parc informatique : offre de rachat · MEYS">
 <meta property="og:description" content="Envoyez l'inventaire de votre parc informatique et mobile : offre de rachat indicative sous 48 heures ouvrées.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://meys-tech.fr/estimer-mon-parc.html">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="MEYS : rachat de parcs informatiques et mobiles, données effacées avec certificat">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="fonts/fonts.css?v=2">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 <header class="top">
@@ -49,7 +49,7 @@
         <div class="engagements" style="margin-top:12px">
           <div><span class="num">01</span><span><b>L'estimation est gratuite et sans engagement.</b> L'offre indicative est valable 30 jours.</span></div>
           <div><span class="num">02</span><span><b>Le prix est confirmé après contrôle.</b> Si l'état n'est pas celui annoncé, nous expliquons l'écart ligne par ligne.</span></div>
-          <div><span class="num">03</span><span><b>Vous recevez un certificat par appareil.</b> Nous effaçons selon le guide NIST SP 800-88.</span></div>
+          <div><span class="num">03</span><span><b>Vous recevez un certificat par appareil.</b> Nous effaçons selon le guide NIST SP 800‑88.</span></div>
         </div>
         <p style="font-size:.9rem;color:var(--muted);margin-top:8px">Pour faire votre liste, vous pouvez remplir notre modèle : <a href="inventaire-meys.csv" download>inventaire-meys.csv (s'ouvre avec Excel)</a></p>
       </div>
@@ -70,7 +70,7 @@
         <label>E-mail professionnel<input type="email" name="fi-sender-email" required autocomplete="email"></label>
         <label>Téléphone (facultatif)<input type="tel" name="fi-text-telephone" autocomplete="tel"></label>
         <label>Fonction (facultatif)<input type="text" name="fi-sender-position" autocomplete="organization-title"></label>
-        <label>Code postal de l'enlèvement<input type="text" name="fi-sender-postcode" inputmode="numeric" maxlength="5" autocomplete="postal-code"></label>
+        <label>Code postal de l'enlèvement<input type="text" name="fi-sender-postcode" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" title="Cinq chiffres, par exemple 93300" autocomplete="postal-code"></label>
 
         <fieldset class="full">
           <legend>Types d'appareils</legend>
@@ -128,6 +128,7 @@
 
         <div class="full" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
           <button class="btn primary" type="submit">Recevoir mon offre</button>
+          <p class="erreur" id="erreur" role="alert"></p>
         </div>
       </form>
     </div>
@@ -145,12 +146,31 @@
   </div>
 </footer>
 <script>
-  // Les boutons « Renouveler avec reprise » mènent à #besoin : le bon choix est coché à l'arrivée.
+  // Les boutons « Renouveler avec reprise » mènent à #besoin : le bon choix est coché à l'arrivée.
   if (location.hash === '#besoin') document.querySelector('input[value="Renouveler avec reprise"]').checked = true;
   // Forminit ne garde qu'une case cochée : on regroupe les types d'appareils en une seule réponse.
-  document.getElementById('estimation').addEventListener('submit', function () {
+  var formulaire = document.getElementById('estimation'), erreur = document.getElementById('erreur');
+  var fichier = document.getElementById('fichier'), bouton = formulaire.querySelector('button[type=submit]');
+  function tropLourd() {
+    return [].reduce.call(fichier.files, function (total, f) { return total + f.size; }, 0) > 25 * 1024 * 1024;
+  }
+  var LOURD = 'Vos fichiers dépassent 25 Mo. Retirez-en, ou envoyez-les à contact@meys-tech.fr.';
+  fichier.addEventListener('change', function () { erreur.textContent = tropLourd() ? LOURD : ''; });
+  formulaire.addEventListener('submit', function (evenement) {
+    if (this.dataset.envoi) return evenement.preventDefault(); // un deuxième clic n'envoie pas une deuxième demande
     var choix = [].map.call(this.querySelectorAll('input[data-appareil]:checked'), function (c) { return c.value; });
+    var vide = !choix.length && !fichier.files.length && !this.elements['fi-text-message'].value.trim();
+    erreur.textContent = tropLourd() ? LOURD : vide ? "Cochez un type d'appareil, joignez votre liste ou écrivez un message." : '';
+    if (erreur.textContent) return evenement.preventDefault();
     document.getElementById('appareils').value = choix.join(', ');
+    this.dataset.envoi = 'oui';
+    setTimeout(function () { bouton.disabled = true; bouton.textContent = 'Envoi en cours…'; });
+  });
+  // Retour en arrière : le navigateur rend la page telle quelle, il faut rallumer le bouton.
+  window.addEventListener('pageshow', function (evenement) {
+    if (!evenement.persisted) return;
+    bouton.disabled = false; bouton.textContent = 'Recevoir mon offre';
+    delete formulaire.dataset.envoi;
   });
 </script>
 </body>
