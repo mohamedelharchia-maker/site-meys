@@ -13,4 +13,5 @@ Clients : entreprises et revendeurs informatiques (B2B). Contact : contact@meys-
 - [Revendeurs](https://meys-tech.fr/revendeurs.html) : reprise de parc proposée aux clients des revendeurs informatiques
 - [Questions fréquentes](https://meys-tech.fr/faq.html) : prix, offre, données, verrouillages, collecte, paiement
 - [Conditions de reprise](https://meys-tech.fr/conditions-de-reprise.html) : déroulement, prix, effacement, propriété, RGPD
+- [MEYS Pro](https://pro.meys-tech.fr/) : site de vente d'iPhone d'occasion aux professionnels, prix sur demande
 - [Mentions légales](https://meys-tech.fr/mentions-legales.html) : éditeur du site
