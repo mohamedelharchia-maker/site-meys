@@ -11,6 +11,7 @@ Clients : entreprises et revendeurs informatiques (B2B). Contact : contact@meys-
 - [Estimer mon parc](https://meys-tech.fr/estimer-mon-parc.html) : envoyer l'inventaire, offre indicative sous 48 heures ouvrées
 - [Effacement certifié](https://meys-tech.fr/effacement-certifie.html) : méthode NIST SP 800-88, vérification, certificat par appareil
 - [Revendeurs](https://meys-tech.fr/revendeurs.html) : reprise de parc proposée aux clients des revendeurs informatiques
+- [Invendus et retours](https://meys-tech.fr/invendus-et-retours.html) : rachat des appareils invendus ou retournés des boutiques et revendeurs
 - [Questions fréquentes](https://meys-tech.fr/faq.html) : prix, offre, données, verrouillages, collecte, paiement
 - [Conditions de reprise](https://meys-tech.fr/conditions-de-reprise.html) : déroulement, prix, effacement, propriété, RGPD
 - [MEYS Pro](https://pro.meys-tech.fr/) : site de vente d'iPhone d'occasion aux professionnels, prix sur demande
